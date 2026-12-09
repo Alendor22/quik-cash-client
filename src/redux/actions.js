@@ -171,7 +171,7 @@ export const fetchBuyListing = (listing_id, buyer_id, seller_id, history, token)
 //     });
 // };
 
-export default {
+const userActions = {
   newUserToDB,
   deleteUserFromDB,
   loginUserToDB,
@@ -181,3 +181,5 @@ export default {
   loadListingsIndex,
   fetchBuyListing
 };
+
+export default userActions;
