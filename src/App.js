@@ -8,7 +8,7 @@ import { loadListingsIndex } from './redux/actions';
 import { connect } from 'react-redux';
 import { useAuth } from '@clerk/react';
 import { useDispatch } from 'react-redux';
-import userActions from './redux/actions';
+import userActions, { clearUserAction } from './redux/actions';
 import Pages from './Pages';
 import { withRouter } from 'react-router-dom';
 import './index.css';
@@ -22,7 +22,7 @@ const ClerkSessionSync = () => {
     const syncSession = async () => {
       if (!isLoaded) return;
       if (!isSignedIn) {
-        dispatch(userActions.clearUserAction());
+        dispatch(clearUserAction());
         return;
       }
       try {
