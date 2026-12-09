@@ -1,28 +1,73 @@
 @import url('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap');
 
-body {
+html body {
   font-family: 'Rock Salt', cursive;
-  font-size: 30
+  background-color: lightsteelblue;
 }
 
 code {
   font-family: 'Rock Salt', cursive;
 }
 
-div.App {
-  background-color: lightsteelblue;
-  font-family: 'Rock Salt', cursive;
-}
-
-div {
-  background-color: lightsteelblue;
-  font-family: 'Rock Salt', cursive;
-}
-
+div.App,
 div.jumbotron {
   background-color: lightsteelblue;
+  font-family: 'Rock Salt', cursive;
 }
 
-div.dropdown nav-item {
+/* Responsive page title: large on desktop, readable on phones */
+.qc-title {
+  font-size: clamp(1.75rem, 6vw, 3.5rem);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.qc-status {
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
+  margin-top: 1rem;
+}
+
+/* Navbar */
+.qc-navbar {
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.qc-navbar .navbar-brand {
+  cursor: pointer;
+}
+
+.qc-navbar .dropdown-menu {
   font-family: 'Rock Salt', cursive;
+}
+
+.qc-navbar .btn-link {
+  border: 0;
+  background: none;
+}
+
+.qc-user-button {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0 0.5rem 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .qc-navbar .navbar-collapse {
+    padding-top: 0.5rem;
+  }
+
+  .qc-user-button {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container.p-3 {
+    padding: 0.5rem !important;
+  }
+
+  .jumbotron {
+    padding: 1.5rem 1rem;
+  }
 }

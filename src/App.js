@@ -51,10 +51,10 @@ class App extends Component {
     <>
       <Container className="p-3">
         <ClerkSessionSync />
+        <Nav />
         <Jumbotron>
-          <h1>QuikCash - A Listing and Buying Site</h1>
+          <h1 className="qc-title">QuikCash - A Listing and Buying Site</h1>
             <h6>Created by: Adeja</h6>
-              <Nav />
               <Pages.Home />
             <Routes />
         </Jumbotron>    
