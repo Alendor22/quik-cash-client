@@ -6,12 +6,12 @@ import UsersListings from './UsersListings';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import { useAuth } from '@clerk/react';
 
 
 export const ListingsIndex = () => {
   const listings = useSelector(state => state.listings);
-  let token = localStorage.getItem('token');
-  const isLoggedIn = !!token;
+  const { isSignedIn } = useAuth();
       
     const [select, setSelect] = useState("")
     const [sort, setSort] = useState(false)
@@ -96,12 +96,12 @@ export const ListingsIndex = () => {
         <Row lg={3}>
           <Col s={6}></Col>
             <h3>My-Quik-Listings</h3>
-              {isLoggedIn ? <UsersListings /> : "Please login to see your Quik-listings!" }
+              {isSignedIn ? <UsersListings /> : "Please sign in to see your Quik-listings!" }
         </Row>
         <Row lg={1}>
           <Col s={6}></Col>
             <h3>My-Quik-Buys</h3>
-              {isLoggedIn ? <UsersBoughtListings /> : "Please login to see your Quik-buys! "}  
+              {isSignedIn ? <UsersBoughtListings /> : "Please sign in to see your Quik-buys! "}
         </Row>
       </Container> 
       </div>

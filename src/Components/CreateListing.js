@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { addListing } from '../redux/actions';
+import { addListing, persistUser } from '../redux/actions';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
+import { useAuth } from '@clerk/react';
 
 const initialFormState = {
   item_name: "",
@@ -20,15 +21,27 @@ class CreateListing extends Component {
     })
   }
   
-  handleSubmit = (e) => {
+  handleSubmit = async (e) => {
     e.preventDefault()
+    const token = await this.props.getToken();
+    if (!token) {
+      this.props.history.push('/login');
+      return;
+    }
+    let user;
+    try {
+      user = await this.props.persistUser(token);
+    } catch (error) {
+      this.setState({ error: 'We could not load your account. Please try again.' });
+      return;
+    }
     let listing = {
-      seller_id: this.props.seller_id,
+      seller_id: user.id,
       item_name: this.state.item_name,
       description: this.state.description,
       price: this.state.price
     }
-    this.props.addListing(listing)
+    this.props.addListing(listing, token)
     this.props.history.push('/listings')
   }
 
@@ -41,6 +54,7 @@ class CreateListing extends Component {
       <>
         <h3>Create a new Quik-Listing</h3>
           <Form onSubmit={this.handleSubmit}>
+            {this.state.error && <p role="alert">{this.state.error}</p>}
             <Form.Group controlId="item_name">
               <Form.Label>Item Name</Form.Label>
                 <Form.Control
@@ -86,8 +100,14 @@ const mapStateToProps = (state) => {
 
 const mapDispatchToProps = (dispatch) => {
   return {
-    addListing: (listing) => dispatch( addListing(listing) ) 
+    addListing: (listing, token) => dispatch(addListing(listing, token)),
+    persistUser: token => dispatch(persistUser(token))
   }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(CreateListing)
+const CreateListingWithAuth = (props) => {
+  const { getToken } = useAuth();
+  return <CreateListing {...props} getToken={getToken} />;
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(CreateListingWithAuth)
