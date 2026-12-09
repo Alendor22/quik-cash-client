@@ -8,7 +8,7 @@ import UsersBoughtListings from './UsersBoughtListings';
 import AvailableListings from './AvailableListings';
 import UsersListingsLink from './UsersListingsLink';
 
-export default {
+const Components = {
   AvailableListings,
   BuyListing,
   UsersListings,
@@ -19,3 +19,5 @@ export default {
   UsersListingsIndex,
   UsersListingsLink,
 };
+
+export default Components;

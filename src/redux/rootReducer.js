@@ -5,7 +5,7 @@ const initialState = {
   listings: []
 };
 
-export default (state = initialState, { type, payload }) => {
+const rootReducer = (state = initialState, { type, payload }) => {
   switch (type) {
     case 'SET_USER':
       return {...state, user: payload};
@@ -24,3 +24,5 @@ export default (state = initialState, { type, payload }) => {
       return state;
   }
 };
+
+export default rootReducer;
