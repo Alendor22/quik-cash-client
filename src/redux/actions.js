@@ -1,6 +1,6 @@
 // Configure REACT_APP_API_URL in the deployment environment, for example:
 // https://your-api.example.com/api/v1
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api/v1';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://quik-cash-api.onrender.com/api/v1';
 const BASE_URL = API_BASE_URL.replace(/\/$/, '');
 const USERS_URL = BASE_URL + '/users';
 const PERSIST_URL = BASE_URL + '/persist';
