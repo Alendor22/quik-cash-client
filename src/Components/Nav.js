@@ -1,39 +1,42 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
-import userActions from '../redux/actions';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useHistory } from 'react-router-dom';
+import { useAuth, useClerk, UserButton } from '@clerk/react';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { LinkContainer } from 'react-router-bootstrap';
 
+const Nav = () => {
+  const { isLoaded, isSignedIn } = useAuth();
+  const { signOut } = useClerk();
+  const history = useHistory();
 
+  const handleLogout = async () => {
+    await signOut();
+    history.push('/listings');
+  };
 
-  const Nav = () => {
-    const dispatch = useDispatch();
-    const handleLogout = () => {
-      dispatch(userActions.logoutUser());
-    };
-    
   return (
     <Navbar sticky="top" collapseOnSelect expand="lg" bg="dark" variant="dark">
       <Navbar.Brand href="/listings">Quik-Cash</Navbar.Brand>
-        <NavLink to="/listings/new">Post Listing</NavLink> 
-          <NavDropdown title="User-Portal" id="collapsible-nav-dropdown" active>
+      <NavLink to="/listings/new">Post Listing</NavLink>
+      <NavDropdown title="Account" id="collapsible-nav-dropdown" active>
+        {isLoaded && !isSignedIn && (
+          <>
             <LinkContainer to="/login">
-              <NavDropdown.Item active>Login</NavDropdown.Item>
+              <NavDropdown.Item>Sign in</NavDropdown.Item>
             </LinkContainer>
-              <NavDropdown.Divider />
-            <LinkContainer to="/listings">
-              <NavDropdown.Item active onClick={handleLogout}>Logout</NavDropdown.Item>
-            </LinkContainer>
-              <NavDropdown.Divider />
             <LinkContainer to="/signup">
-              <NavDropdown.Item active>Signup</NavDropdown.Item>
+              <NavDropdown.Item>Sign up</NavDropdown.Item>
             </LinkContainer>
-        </NavDropdown>     
+          </>
+        )}
+        {isLoaded && isSignedIn && (
+          <NavDropdown.Item onClick={handleLogout}>Sign out</NavDropdown.Item>
+        )}
+      </NavDropdown>
+      {isSignedIn && <UserButton />}
     </Navbar>
   );
-}
-
+};
 
 export default Nav;

@@ -3,14 +3,20 @@ import { connect } from 'react-redux';
 import { fetchBuyListing } from '../redux/actions';
 import { withRouter } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
+import { useAuth } from '@clerk/react';
 
 
 class BuyListing extends Component {
 
   
-    handleBuyClick = (e) => {
+    handleBuyClick = async (e) => {
       e.preventDefault()
-        this.props.fetchBuyListing(this.props.listing.id, this.props.buyer_id, this.props.listing.seller_id, this.props.history)
+      const token = await this.props.getToken();
+      if (!token) {
+        this.props.history.push('/login');
+        return;
+      }
+      this.props.fetchBuyListing(this.props.listing.id, this.props.buyer_id, this.props.listing.seller_id, this.props.history, token)
     }
 
       render() {
@@ -30,4 +36,9 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default withRouter(connect(mapStateToProps, { fetchBuyListing })(BuyListing))
+const BuyListingWithAuth = (props) => {
+  const { getToken } = useAuth();
+  return <BuyListing {...props} getToken={getToken} />;
+};
+
+export default withRouter(connect(mapStateToProps, { fetchBuyListing })(BuyListingWithAuth))

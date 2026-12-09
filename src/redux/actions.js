@@ -76,18 +76,20 @@ export const loginUserToDB = userCredentials => dispatch => {
     });
 };
 
-export const persistUser = () => dispatch => {
+export const persistUser = token => async dispatch => {
   const config = {
     method: 'GET',
     headers: {
-      'Authorization': `bearer ` + localStorage.token
+      'Authorization': `Bearer ${token}`
     }
   };
-  fetch(PERSIST_URL, config)
-    .then(r => r.json())
-    .then(userInstance => {
-      dispatch(setUserAction(userInstance));
-    });
+  const response = await fetch(PERSIST_URL, config);
+  const userInstance = await response.json();
+  if (!response.ok || !userInstance || userInstance.error) {
+    throw new Error(userInstance && userInstance.error ? userInstance.error : 'Unable to load the signed-in user.');
+  }
+  dispatch(setUserAction(userInstance));
+  return userInstance;
 };
 
 export const logoutUser = () => dispatch => {
@@ -95,18 +97,15 @@ export const logoutUser = () => dispatch => {
   localStorage.clear();
 };
 
-export const addListing = (listing, sellerId) => dispatch => {
+export const addListing = (listing, token) => dispatch => {
     const config = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Authorization': `bearer ` + localStorage.token
+        'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({
-          listing,
-          sellerId
-        })
+        body: JSON.stringify({ listing })
     };
       fetch(USERS_URL + '/' + listing.seller_id + '/listings', config)
       .then(r => r.json())
@@ -131,13 +130,13 @@ export const loadListingsIndex = (listings) => dispatch => {
     });
 };
 
-export const fetchBuyListing = (listing_id, buyer_id, seller_id, history) => dispatch => {
+export const fetchBuyListing = (listing_id, buyer_id, seller_id, history, token) => dispatch => {
   const config = {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      'Authorization': `bearer ` + localStorage.token
+      'Authorization': `Bearer ${token}`
     },
       body: JSON.stringify({
           buyer_id,
